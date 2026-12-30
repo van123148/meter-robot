@@ -1,0 +1,499 @@
+{
+  "scope": "Source credit for internal evaluation. Check usage rights separately before distribution.",
+  "electric_window_sources": [
+    {
+      "title": "File:GE Type DP-9 DC Milliammeter.jpg",
+      "author": "Shelby Jueden",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:GE_Type_DP-9_DC_Milliammeter.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d5/GE_Type_DP-9_DC_Milliammeter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Вольтметр 01.jpg",
+      "author": "ANDREY SHTANKO",
+      "license": "CC BY 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D1%8C%D1%82%D0%BC%D0%B5%D1%82%D1%80_01.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2f/%D0%92%D0%BE%D0%BB%D1%8C%D1%82%D0%BC%D0%B5%D1%82%D1%80_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:DIGEM ff1B.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:DIGEM_ff1B.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/52/DIGEM_ff1B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Old Volt Meter pic2.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Old_Volt_Meter_pic2.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/76/Old_Volt_Meter_pic2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:PHILIPS PM2433 Digital Voltmeter Nixie counter PCB 01.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:PHILIPS_PM2433_Digital_Voltmeter_Nixie_counter_PCB_01.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/07/PHILIPS_PM2433_Digital_Voltmeter_Nixie_counter_PCB_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:PHILIPS PM2433 Digital Voltmeter Nixie PCB solder side.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:PHILIPS_PM2433_Digital_Voltmeter_Nixie_PCB_solder_side.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bd/PHILIPS_PM2433_Digital_Voltmeter_Nixie_PCB_solder_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Western Electric 500 mA D.C. Ammeter.jpg",
+      "author": "lungstruck from Northeast Ohio, USA",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Western_Electric_500_mA_D.C._Ammeter.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/49/Western_Electric_500_mA_D.C._Ammeter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Electrical Devices at the Museum of the Ural Energy Industry - 1.jpg",
+      "author": "Vyacheslav Bukharov",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Electrical_Devices_at_the_Museum_of_the_Ural_Energy_Industry_-_1.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/11/Electrical_Devices_at_the_Museum_of_the_Ural_Energy_Industry_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Musée des métiers du bois de Labaroche 055.jpg",
+      "author": "Lionel Allorge",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_des_m%C3%A9tiers_du_bois_de_Labaroche_055.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Mus%C3%A9e_des_m%C3%A9tiers_du_bois_de_Labaroche_055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:GE Type DP-9 DC Milliammeter Side.jpg",
+      "author": "Shelby Jueden",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:GE_Type_DP-9_DC_Milliammeter_Side.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/GE_Type_DP-9_DC_Milliammeter_Side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:B-515 (submarine, 1976) interiors 051.jpg",
+      "author": "Anastasiya Lvova",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:B-515_(submarine,_1976)_interiors_051.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b5/B-515_%28submarine%2C_1976%29_interiors_051.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:DIGEM ff1B PCB.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:DIGEM_ff1B_PCB.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/ef/DIGEM_ff1B_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:PHILIPS PM2433 Digital Voltmeter Nixie counter PCB.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:PHILIPS_PM2433_Digital_Voltmeter_Nixie_counter_PCB.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cb/PHILIPS_PM2433_Digital_Voltmeter_Nixie_counter_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Milliammeter, O. Carliczek & Co. Chicago, c. 1900 - Museum of Science and Industry (Chicago) - DSC06567.JPG",
+      "author": "Daderot",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Milliammeter,_O._Carliczek_%26_Co._Chicago,_c._1900_-_Museum_of_Science_and_Industry_(Chicago)_-_DSC06567.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/de/Milliammeter%2C_O._Carliczek_%26_Co._Chicago%2C_c._1900_-_Museum_of_Science_and_Industry_%28Chicago%29_-_DSC06567.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Voltmeter hg.jpg",
+      "author": "Hannes Grobe (talk)",
+      "license": "CC BY 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Voltmeter_hg.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Voltmeter_hg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Universum M04 - Ammeter-5616.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Universum_M04_-_Ammeter-5616.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Universum_M04_-_Ammeter-5616.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Ampèremetre.jpg",
+      "author": "user:Moosh",
+      "license": "CC BY-SA 2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Amp%C3%A8remetre.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Amp%C3%A8remetre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:PHILIPS PM2433 Digital Voltmeter Nixie ZM1030.jpg",
+      "author": "Mister rf",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:PHILIPS_PM2433_Digital_Voltmeter_Nixie_ZM1030.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/7e/PHILIPS_PM2433_Digital_Voltmeter_Nixie_ZM1030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Powerhouse Equipment (21297669009).jpg",
+      "author": "National Park Service, Alaska Region",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Powerhouse_Equipment_(21297669009).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Powerhouse_Equipment_%2821297669009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Instrumente in der Maschinenhalle der Zeche Zollern.jpg",
+      "author": "GZagatta",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Instrumente_in_der_Maschinenhalle_der_Zeche_Zollern.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Instrumente_in_der_Maschinenhalle_der_Zeche_Zollern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:2013.040.001 Ammeter, Type P3 (8622488176).jpg",
+      "author": "Naval History & Heritage Command from Washington, DC, USA",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2013.040.001_Ammeter,_Type_P3_(8622488176).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/2013.040.001_Ammeter%2C_Type_P3_%288622488176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "title": "File:Vintage Audio-Frequency Microvolter, General Radio Co., Cambridge Massachusetts (10071452945).jpg",
+      "author": "Joe Haupt from USA",
+      "license": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Vintage_Audio-Frequency_Microvolter,_General_Radio_Co.,_Cambridge_Massachusetts_(10071452945).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Vintage_Audio-Frequency_Microvolter%2C_General_Radio_Co.%2C_Cambridge_Massachusetts_%2810071452945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    }
+  ],
+  "electrical_pose_original_sources": [
+    "https://commons.wikimedia.org/wiki/File:Birkenhead_Park_Festival_of_Transport_2012_-_IMG_2240.jpg",
+    "https://commons.wikimedia.org/wiki/File:Deprez1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kv-%E9%9B%BB%E5%A3%93%E8%A1%A8.jpg",
+    "https://www.youtube.com/watch?v=0YKBybbxStE",
+    "https://www.youtube.com/watch?v=13-CuxkSkXA",
+    "https://www.youtube.com/watch?v=1WMFwcLL3QI",
+    "https://www.youtube.com/watch?v=4cgEQ-BHENM",
+    "https://www.youtube.com/watch?v=6wQr9eHIi70",
+    "https://www.youtube.com/watch?v=9gfgtCEE-UE",
+    "https://www.youtube.com/watch?v=Cg0TcWYQzck",
+    "https://www.youtube.com/watch?v=DzEjjovreiI",
+    "https://www.youtube.com/watch?v=F3sBvCJ4CsY",
+    "https://www.youtube.com/watch?v=IaSu2YE7Bss",
+    "https://www.youtube.com/watch?v=Jpwh5re7PYw",
+    "https://www.youtube.com/watch?v=QL6aF0M9XLc",
+    "https://www.youtube.com/watch?v=R616c0zYJYQ",
+    "https://www.youtube.com/watch?v=R_rhdj4hBaI",
+    "https://www.youtube.com/watch?v=Vh4xCtHCiYI",
+    "https://www.youtube.com/watch?v=VvpIoSpqVA0",
+    "https://www.youtube.com/watch?v=WVdK6Kc3N2c",
+    "https://www.youtube.com/watch?v=Y54ge61xXug",
+    "https://www.youtube.com/watch?v=_celEmVb1xg",
+    "https://www.youtube.com/watch?v=fIURxcx3o9g",
+    "https://www.youtube.com/watch?v=hh7XrbvtTb0",
+    "https://www.youtube.com/watch?v=jhX_HRH_alU",
+    "https://www.youtube.com/watch?v=mmcCajFleRo",
+    "https://www.youtube.com/watch?v=mnIj_1lUARc",
+    "https://www.youtube.com/watch?v=nqR9KmMi4g8",
+    "https://www.youtube.com/watch?v=wNy2FVmtDOk",
+    "https://www.youtube.com/watch?v=yG70nrxqnK4",
+    "https://www.youtube.com/watch?v=zZaWgJIBrdo"
+  ],
+  "open_gauge_keypoints": "https://huggingface.co/datasets/denys-cherniavskyi/open-gauge-keypoints",
+  "electrical_pose_additional_photographs": [
+    {
+      "title": "A Voltmeter.jpg",
+      "author": "Jeremyida002",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_Voltmeter.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "M358 voltmetr.png",
+      "author": "Вячеслав Митрофанов",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:M358_voltmetr.png",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Voltmeter 1920.jpg",
+      "author": "GuyHoc",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Voltmeter_1920.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "1000v voltmeter.JPG",
+      "author": "Shengtaoliu",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:1000v_voltmeter.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "381060-V.jpg",
+      "author": "Cqdx",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:381060-V.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "A.C.VOLTMETER.JPG",
+      "author": "User:Berlin.karajan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A.C.VOLTMETER.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Birkenhead Park Festival of Transport 2012 - IMG 2240.jpg",
+      "author": "Richard Ash",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Birkenhead_Park_Festival_of_Transport_2012_-_IMG_2240.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Centrax.jpg",
+      "author": "Tambo",
+      "license": "Public domain",
+      "license_url": null,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Centrax.jpg",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Deprez1.jpg",
+      "author": "Tambo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Deprez1.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Electropolis Mulhouse 076.JPG",
+      "author": "Arnaud 25",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Electropolis_Mulhouse_076.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Keszulekbe.jpg",
+      "author": "Tambo at Hungarian Wikipedia",
+      "license": "Public domain",
+      "license_url": null,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Keszulekbe.jpg",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Meter and mosfets.JPG",
+      "author": "Mcyr5397",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Meter_and_mosfets.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Millivoltmeter MVL-2M - USSR, 1950-1970s - Ekaterinburg History Museum.jpg",
+      "author": "Лапоть",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Millivoltmeter_MVL-2M_-_USSR,_1950-1970s_-_Ekaterinburg_History_Museum.jpg",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Moscow metro A 1 museum car voltmeter.jpg",
+      "author": "Artem Svetlov from Moscow, Russia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Moscow_metro_A_1_museum_car_voltmeter.jpg",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Museum im Lavanthaus, AEG Spannungs Messgerät 110 bzw. 220 Volt.jpg",
+      "author": "Naturpuur",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Museum_im_Lavanthaus,_AEG_Spannungs_Messger%C3%A4t_110_bzw._220_Volt.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Old Volt Meter pic2.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Old_Volt_Meter_pic2.JPG",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Old Volt Meter pic3.JPG",
+      "author": "Alf van Beem",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Old_Volt_Meter_pic3.JPG",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "An Ammeter.jpg",
+      "author": "Jeremyida002",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:An_Ammeter.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "381070-A.jpg",
+      "author": "Cqdx",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:381070-A.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "A.C.AMMETER.JPG",
+      "author": "| / Berlin.karajan at Japanese Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A.C.AMMETER.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Altes Pumpwerk 2013-Maschinenhalle-02.jpg",
+      "author": "Godewind (talk)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Altes_Pumpwerk_2013-Maschinenhalle-02.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ampere-o-meter-vintage-HDR-0h.jpg",
+      "author": "Adamantios",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ampere-o-meter-vintage-HDR-0h.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperemeter.png",
+      "author": "Staro1 at German Wikipedia",
+      "license": "Public domain",
+      "license_url": null,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperemeter.png",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Amperemeter DSC00130.jpg",
+      "author": "RicoStorch (Hochgeladen von --Nightflyer (talk) 09:00, 29 October 2011 (UTC))",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperemeter_DSC00130.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperimetro - 01.JPG",
+      "author": "Xosema",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperimetro_-_01.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ampermeter.jpg",
+      "author": "Aldestyo",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ampermeter.jpg",
+      "annotation_license": "CC BY 4.0"
+    },
+    {
+      "title": "Amperometro a bobina mobile, da quadro - Museo scienza tecnologia Milano 11855.jpg",
+      "author": "Istrumenti di Misura C.G.S. S.p.A (costruttore)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_a_bobina_mobile,_da_quadro_-_Museo_scienza_tecnologia_Milano_11855.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro a ferro mobile da quadro - Museo scienza tecnologia Milano 10779.jpg",
+      "author": "Siemens &amp; Halske AG (costruttore)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_a_ferro_mobile_da_quadro_-_Museo_scienza_tecnologia_Milano_10779.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro a ferro mobile da quadro - Museo scienza tecnologia Milano 10781.jpg",
+      "author": "Siemens &amp; Halske AG (costruttore)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_a_ferro_mobile_da_quadro_-_Museo_scienza_tecnologia_Milano_10781.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro a ferro mobile da quadro - Museo scienza tecnologia Milano 11232 02.jpg",
+      "author": "see source page",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_a_ferro_mobile_da_quadro_-_Museo_scienza_tecnologia_Milano_11232_02.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro da quadro - Museo scienza tecnologia Milano 10780.jpg",
+      "author": "see source page",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_da_quadro_-_Museo_scienza_tecnologia_Milano_10780.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro da quadro - Museo scienza tecnologia Milano 10802.jpg",
+      "author": "Istrumenti di Misura C.G.S. S.p.A (progettista/ costruttore)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_da_quadro_-_Museo_scienza_tecnologia_Milano_10802.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Amperometro da quadro - Museo scienza tecnologia Milano 11135.jpg",
+      "author": "see source page",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amperometro_da_quadro_-_Museo_scienza_tecnologia_Milano_11135.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Ampèremetre.jpg",
+      "author": "user:Moosh",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amp%C3%A8remetre.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Birkenhead Park Festival of Transport 2012 - IMG 2239.jpg",
+      "author": "Richard Ash",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Birkenhead_Park_Festival_of_Transport_2012_-_IMG_2239.jpg",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "D.C.AMMETER(OPEN).JPG",
+      "author": "User:Berlin.karajan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:D.C.AMMETER(OPEN).JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "D.C.AMMETER.JPG",
+      "author": "Berlin.karajan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:D.C.AMMETER.JPG",
+      "annotation_license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Dreheisenmesswerk 400 A Skala.jpg",
+      "author": "Pedalito",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dreheisenmesswerk_400_A_Skala.jpg",
+      "annotation_license": "CC BY 4.0"
+    }
+  ]
+}

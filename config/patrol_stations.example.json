@@ -1,0 +1,124 @@
+{
+  "patrol_name": "substation_and_plant_example_patrol",
+  "defaults": {
+    "confirm_frames": 3,
+    "burst_mode": true,
+    "burst_frames": 8,
+    "stale_timeout_s": 2.0,
+    "time_budget_s": 1.6,
+    "capture_quality": {"enabled": true},
+    "enable_alarm": true
+  },
+  "stations": [
+    {
+      "station_id": "ST01_INDICATOR_ALARM",
+      "asset_id": "panel_a_fault_lamp",
+      "engine": "indicator",
+      "kind": "indicator",
+      "roi_bbox": [0.05, 0.05, 0.95, 0.95],
+      "alarm_states": ["on_red", "on_yellow"],
+      "description": "Fault indicator pilot lamp; triggers confirmed state_alarm when red or yellow lamp is ON"
+    },
+    {
+      "station_id": "ST02_INDICATOR_OFF",
+      "asset_id": "panel_a_standby_lamp",
+      "engine": "indicator",
+      "kind": "indicator",
+      "alarm_states": ["on_red"],
+      "description": "Standby pilot lamp; unlit red lens must confirm state=off with alarm=false"
+    },
+    {
+      "station_id": "ST03_KNIFE_SWITCH",
+      "asset_id": "bay_1_disconnector",
+      "engine": "switch",
+      "kind": "knife_switch",
+      "switch_subtype": "knife_switch",
+      "alarm_states": ["open"],
+      "description": "High-voltage substation disconnector; triggers state_alarm if open"
+    },
+    {
+      "station_id": "ST04_PANEL_MCB",
+      "asset_id": "cabinet_b_feeder_mcb",
+      "engine": "switch",
+      "kind": "switch",
+      "switch_subtype": "breaker",
+      "alarm_states": ["open"],
+      "description": "DIN-rail circuit breaker; triggers state_alarm if tripped/open"
+    },
+    {
+      "station_id": "ST05_OIL_SIGHT_GLASS",
+      "asset_id": "transformer_1_oil_glass",
+      "engine": "oil-level",
+      "kind": "oil_level",
+      "oil_subtype": "sight_glass",
+      "oil_low_pct": 20.0,
+      "oil_high_pct": 85.0,
+      "low": 20.0,
+      "high": 85.0,
+      "unit": "%",
+      "alarm_states": ["low", "high"],
+      "description": "Transformer oil sight glass; alarms below 20% or above 85%"
+    },
+    {
+      "station_id": "ST06_WATER_COUNTER",
+      "asset_id": "cooling_loop_water_meter",
+      "engine": "rolling-counter",
+      "kind": "rolling_digits",
+      "num_wheels": 8,
+      "frac_wheels": 3,
+      "strict_transition": true,
+      "unit": "m3",
+      "assume_configured_unit": true,
+      "low": 0.0,
+      "high": 99999.0,
+      "description": "8-wheel mechanical water meter (5 black integer + 3 red fractional); refuses mid-roll transitions"
+    },
+    {
+      "station_id": "ST07_DUPLEX_PRESSURE",
+      "asset_id": "compressor_duplex_gauge",
+      "engine": "double-pointer",
+      "kind": "double_pointer",
+      "primary_color": "black",
+      "scale_min_deg": 225.0,
+      "scale_max_deg": 135.0,
+      "scale_min_val": 0.0,
+      "scale_max_val": 10.0,
+      "clockwise": true,
+      "unit": "MPa",
+      "low": 0.5,
+      "high": 8.0,
+      "description": "Calibrated dual-pointer duplex pressure gauge (black live pointer + red reference pointer)"
+    },
+    {
+      "station_id": "ST08_PRESSURE_GAUGE",
+      "asset_id": "header_pressure_dial",
+      "engine": "auto",
+      "kind": "pointer",
+      "unit": "MPa",
+      "low": 0.0,
+      "high": 1.6,
+      "description": "Classic single-pointer pressure gauge via auto engine"
+    },
+    {
+      "station_id": "ST09_INDUSTRIAL_LED",
+      "asset_id": "furnace_led_panel",
+      "engine": "industrial-led",
+      "kind": "digital",
+      "unit": "°C",
+      "assume_configured_unit": true,
+      "low": 0.0,
+      "high": 120.0,
+      "description": "Unitless 7-segment LED temperature display using station configured unit"
+    },
+    {
+      "station_id": "ST10_UTM_LEVEL",
+      "asset_id": "lab_sight_column",
+      "engine": "utm-level",
+      "kind": "linear",
+      "unit": "cm",
+      "low": 2.0,
+      "high": 20.0,
+      "description": "Linear centimetre liquid column gauge"
+    }
+  ]
+}

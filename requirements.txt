@@ -1,0 +1,8 @@
+# Install torch and torchvision matching the target CPU or CUDA first.
+ultralytics==8.3.200
+easyocr==1.7.2
+numpy
+scipy
+opencv-python
+Pillow
+requests

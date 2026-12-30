@@ -1,0 +1,43 @@
+{
+  "patrol_name": "desktop_preparation",
+  "defaults": {
+    "enable_alarm": false,
+    "confirm_frames": 3,
+    "burst_mode": true,
+    "burst_frames": 8,
+    "defer_review": false,
+    "time_budget_s": null,
+    "stale_timeout_s": null,
+    "reference_image": null,
+    "anchor_bbox": null,
+    "alignment_min_score": null,
+    "roi_bbox": null,
+    "capture_quality": {
+      "enabled": true,
+      "min_dynamic_range": null,
+      "max_white_clip_fraction": null,
+      "min_sharpness": null
+    },
+    "unit": null,
+    "physical_range": null,
+    "require_exact_unit": null,
+    "low": null,
+    "high": null,
+    "alarm_states": null
+  },
+  "stations": [
+    {"station_id": "DIAL", "engine": "auto", "kind": "pointer", "target_quantity": null},
+    {"station_id": "DISPLAY", "engine": "auto", "kind": "digital", "decimal_places": null},
+    {"station_id": "LED", "engine": "industrial-led", "decimal_places": null},
+    {"station_id": "COLUMN", "engine": "utm-level"},
+    {"station_id": "COUNTER", "engine": "rolling-counter", "num_wheels": null, "frac_wheels": null, "strict_transition": true},
+    {"station_id": "LAMP", "engine": "indicator", "allowed_states": null},
+    {"station_id": "KNIFE", "engine": "switch", "kind": "knife_switch", "allowed_states": null},
+    {"station_id": "BREAKER", "engine": "switch", "switch_subtype": "breaker", "allowed_states": null},
+    {"station_id": "ROTARY", "engine": "switch", "switch_subtype": "rotary_selector", "allowed_states": null},
+    {"station_id": "OIL", "engine": "oil-level"},
+    {"station_id": "DUAL", "engine": "double-pointer", "primary_color": null,
+      "scale_min_deg": null, "scale_max_deg": null, "scale_min_val": null, "scale_max_val": null},
+    {"station_id": "SCENE", "engine": "auto", "auto_scene": true}
+  ]
+}

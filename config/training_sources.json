@@ -1,0 +1,1559 @@
+{
+  "electrical_face_pose": {
+    "model": "models/electrical_face_pose.pt",
+    "architecture": "YOLO11n-pose, one electrical face class, visible shaft direction and two auxiliary arc ends",
+    "recipe": "runs/voltage_field_20261212/train_faces.py",
+    "manifest": "runs/voltage_field_20261212/base/source_split.json",
+    "training": "22 epochs, AdamW, 384 px, batch 8. 79 original files, including two duplicate views, plus 780 procedural scenes. The 114-photo follow-up weights were evaluated but not promoted.",
+    "scope": "Localization proposals on unresolved dials only. No range or reading target. Red axis and printed numerals independently checked from pixels."
+  },
+  "lcd_display_ink": {
+    "model": "models/lcd_display_ink.torchscript",
+    "recipe": "scripts/train_display_ink.py",
+    "architecture": "Three convolution and pooling blocks with a 96-unit fully connected layer. Input is a 32 by 56 foreground mask of one digit or a complete SI legend.",
+    "training": "76,800 synthetic masks with variable electrodes, fonts, spacing, blur, contrast thresholds and distractors. AdamW, batch 96, 800 updates, seed 92721. Step 700 selected on 2,048 separately generated samples with four held-back font families.",
+    "scope": "Corroborates physical digits and complete SI legends. Real meter photographs informed the optical rules and evaluation. No meter photograph was used for fitting this classifier."
+  },
+  "passive_lcd_glass_and_primary_row": {
+    "model": "models/lcd_glass_primary.pt",
+    "architecture": "YOLO11n; two detection classes: physical LCD glass, primary measurement row",
+    "recipe": "scripts/train_lcd_screen.py",
+    "preparation": "runs/dmm_screen_locator/prepare.py",
+    "annotations": "data/lcd_screen_boxes/annotations.json",
+    "attribution": "data/raw/lcd_screen_commons/sources.json",
+    "training": "71 real source frames plus 35 pointer negatives. Training inputs include 340 synthetic layouts and crops derived only from training frames. 15 real validation images. Fine-tuned from COCO yolo11n.pt with AdamW at 416 px, batch 8, seed 49291.",
+    "scope": "Reflective LCD windows and their primary line. Color graphics and emissive panels retain dedicated readers. Training sources include Mendeley energy meter displays, reviewed MeasureBench development data and Wikimedia Commons photographs."
+  },
+  "registered_shaft_strip": {
+    "models": [
+      "models/registered_shaft_strip.torchscript",
+      "models/moving_shaft.npz"
+    ],
+    "recipes": [
+      "scripts/train_registered_shaft.py",
+      "scripts/build_print_difference.py"
+    ],
+    "source": "RPM-10K official training split for the learned scale band. The registered background also uses reviewed electrical dial photographs.",
+    "counts": "2142 training photographs and 437 validation photographs for the scale-band network. Background registration uses 150 distinct donor photographs in 73 profiles.",
+    "annotations": "data/pointer_annotation_review/moving_shaft_marks.json",
+    "audit": "runs/joint_electrical_review/shaft_training.json"
+  },
+  "engraved_scale_numerals": {
+    "model": "models/engraved_numerals.torchscript",
+    "recipe": "scripts/train_engraved_numerals.py",
+    "source": "Synthetic one-, two- and three-digit dial legends with blur, affine transforms, variable contrast and spacing. Training uses no instrument test photographs.",
+    "use": "Verifies a locally interpolated reading with printed numbers on both sides of the shaft, a common baseline, other supporting labels and visible physical graduation pitch."
+  },
+  "electrical_shaft_profile": {
+    "model": "models/electrical_shaft_profile.npz",
+    "recipe": "scripts/train_electrical_shaft.py",
+    "manifest": "data/electrical_dials/geometry.json",
+    "source": "Visible shaft and neighbouring printed graduations reviewed on 31 real ammeter and 26 real voltmeter pictures from the MeasureBench real collection. One illustration was excluded. Scalar readings are not used to train the shaft profile.",
+    "split": "Shaft ranking checked by source URL in five folds. Separate whole-family electrical photo holdout in data/electrical_dials/holdout/manifest.json. Public pictures and test answers are not included in the runtime bundle."
+  },
+  "dashboard_faces": {
+    "model": "models/dashboard_faces.pt",
+    "recipe": "runs/target_unit_nov26/train_panel.py",
+    "manifest": "runs/target_unit_nov26/panel_training_manifest.json",
+    "source": "Previously curated MeasureBench training photographs. Speedometer faces were manually boxed and tachometer boxes derive from manually positioned pivots and graduation marks.",
+    "split": "Grouped by source video. Each synthetic dashboard uses only faces from its own split. The three whole-photo evaluation lists are excluded."
+  },
+  "lcd_voltage_legend": {
+    "model": "models/lcd_voltage_legend.pt",
+    "recipe": "runs/target_unit_nov26/train_units.py",
+    "manifest": "runs/target_unit_nov26/unit_training_manifest.json",
+    "source": "HKJ photographed multimeter screens; manually boxed live and auxiliary V and mV legends in the development split. Photographs are excluded from the robot bundle.",
+    "split": "Training and validation are disjoint by multimeter model. The HKJ supplement and external photos do not participate in training or early stopping."
+  },
+  "dashboard_landmarks": {
+    "model": "models/dashboard_landmarks.pt",
+    "recipe": "scripts/train_dashboard_landmarks.py",
+    "manifest": "data/pointer_annotation_review/drive_landmarks.json",
+    "source": "https://huggingface.co/datasets/FlagEval/MeasureBench",
+    "training": "38 unique real positive photos (311 printed graduations), 340 generated faces and 49 real negative scenes. Seven augmented draws per real training photo per epoch. Six distinct real photos (50 graduations) and 35 synthetic images for validation. The 44 positive photographs were manually annotated for pivot, needle tip, legend where visible and all discernible numeral positions.",
+    "configuration": "YOLO11n-pose, 448 px, 14 landmarks, batch 6, 25 epochs, AdamW, lr 0.0016, zero loader workers and no image cache. Initialized from the generic pointer pose model.",
+    "evaluation": "30 Wikimedia Commons and Pexels photographs and 18 subsequent Commons photographs were used to diagnose scale and panel routing after frozen tests. A final list of 21 new Pexels photos was selected for a separate instrument-panel check, without using their pictures to train the model. All transcriptions, exclusions and source records are in runs/dial_reading_nov26."
+  },
+  "dashboard_printed_legend": {
+    "model": "models/drive_legend.torchscript",
+    "recipe": "scripts/train_drive_legend.py",
+    "manifest": "data/pointer_annotation_review/drive_legends.json",
+    "training_log": "runs/pointer_scale_nov25/legend_training.json",
+    "source": "FlagEval/MeasureBench, real split",
+    "split": "26 reviewed text boxes from 14 photos in the family-classifier training split. 900 updates of batch 48 mix augmented photographic text boxes with synthetic type. Nine additional dashboard photos with disjoint source URLs were reserved for the paired full-frame check. These nine were previously used for appearance-classifier validation.",
+    "use": "A small convolutional model checks unit and multiplier crops against OCR before the pointer is read between physical graduations."
+  },
+  "whole_image_meter_family": {
+    "model": "models/meter_family.torchscript",
+    "recipe": "scripts/train_meter_family.py",
+    "manifest": "runs/auto_meter/family_training.json",
+    "split": "1891 training and 181 validation photos; four labels: pointer, digital, liquid column and other. The four labels describe the visible display technology. The downstream reader obtains the measured quantity from the printed unit.",
+    "sources": [
+      "MeasureBench",
+      "RPM-10K",
+      "UTM",
+      "7-segment and digital instrument images; see row provenance in manifest"
+    ]
+  },
+  "electrical_needle_crossing": {
+    "model": "models/needle_strip.pt",
+    "recipe": "scripts/train_needle_strip.py",
+    "source": "https://github.com/Event-AHU/DialBench",
+    "manifest": "runs/auto_meter/strips/labels.json",
+    "split": "2611 distinct RPM-10K photographs from the upstream training split, 5091 training and 754 validation strips grouped by source photograph. Supervision combines upstream readings with independently annotated reference plate geometry. Same-design validation."
+  },
+  "dial_appearance": {
+    "model": "models/dial_kind.torchscript",
+    "recipe": "scripts/train_dial_kind.py",
+    "manifest": "runs/auto_meter/dial_kind_training.json",
+    "split": "748 training and 71 validation photographs, drawn from the family-classifier split. Ten visible dial types. Use dial appearance only to identify the instrument; infer no engineering units or numerical values from the predicted type."
+  },
+  "utm_level": {
+    "source": "https://github.com/ClaytonSdS/UTM_Dataset",
+    "authors": "C. S. Santos and M. N. Arima",
+    "doi": "10.57967/hf/7558",
+    "license": "CC BY-SA 4.0",
+    "revision": "61b640229eec595c0af11919e2b5e541f724e95d",
+    "use": "Profile calibration for single-leg centimetre tape laboratory close-ups. A median offset of +0.46 cm on training observations reproduces the source's level convention. For other tapes the alignment must be checked against a known physical reading.",
+    "sample": "440 images with different original IDs, 144 training, 48 validation, 68 initial test and 180 additional test images after algorithm freeze. Apparatus identity is shared or unknown."
+  },
+  "digital": {
+    "source": "https://data.mendeley.com/datasets/fnn44p4mj8/1",
+    "license": "CC0-1.0",
+    "annotations": "digit boxes 0-9 only",
+    "verified_sha256": true,
+    "annotated_images": 168,
+    "split": "image SHA256; not unseen-instrument evaluation"
+  },
+  "electrical_scale_window": {
+    "model": "models/electrical_scale_window.pt",
+    "sources": [
+      "Wikimedia Commons, individual file permissions and attribution in data/pointer_annotation_review/commons_electric_review.json",
+      "MeasureBench",
+      "RPM-10K"
+    ],
+    "annotations": "One printed scale region per isolated physical instrument. Nine images of circuit boards, inactive displays or closed housings have no box. Combined training split 66 images, internal validation 12 images.",
+    "recipe": "scripts/train_electrical_window.py",
+    "use": "Secondary region proposal on unresolved pointer photos. A window alone cannot produce a numeric reading."
+  },
+  "electrical_face_registration": {
+    "sources": [
+      "https://github.com/Event-AHU/DialBench",
+      "https://huggingface.co/datasets/FlagEval/MeasureBench"
+    ],
+    "feature_bank": "models/electrical_print_registration.npz",
+    "annotated_images": 57,
+    "annotations": "Face geometry, printed unit region, numbered ticks and supplementary marks where legible.",
+    "scope": "Known print designs can recur. The downloadable laboratory package is for research and device trials. Upstream RPM-10K does not state a final dataset license. Check the original terms before commercial redistribution."
+  },
+  "pointer": {
+    "source": "https://huggingface.co/datasets/Synanthropic/reading-analog-gauge",
+    "license_file": "data/raw/analog_LICENSE.txt",
+    "annotations": "crop start/center/end/tip encoded in filenames",
+    "split": "render group held out; not proven unseen-instrument evaluation"
+  },
+  "electrical_needle_and_face": {
+    "geometry": "data/electrical_dials/geometry.json",
+    "new_photos_and_attribution": "data/electrical_dials/voltage_expansion/geometry.json",
+    "training_split": "runs/electrical_needle/training.json",
+    "real_train": 69,
+    "real_validation": 15,
+    "models": [
+      "electrical_needle.pt",
+      "electrical_face_proposal.pt"
+    ],
+    "note": "Training and validation are separated by photo/video source. The two Adafruit sweep recordings and the new evaluation photos are held out. Product demonstration frames are not redistributed in the robot archive."
+  },
+  "needle_body": {
+    "model": "models/needle_body.pt",
+    "manifest": "data/needle_body/annotations.json",
+    "recipe": "scripts/train_needle_body_pose.py",
+    "runtime_metadata": "models/needle_body.json",
+    "validation": "scripts/eval_needle_body.py",
+    "sources": [
+      "Existing single-scale electrical dial geometry, re-reviewed in original photos",
+      "FlagEval/MeasureBench real pressure gauges, 12 additional source URLs"
+    ],
+    "split": "49 training and 33 development-validation photos, split on connected groups of source and recognized instrument family. Original-image SHA checked against 601 reading evaluation photos. Validation used for checkpoint selection.",
+    "annotations": "82 visible measuring-needle segments and 84 explicit non-needle segments: 61 graduation marks, 11 counterweights, eight fixed structures, two printed legends, and two setpoint pointers. Additional training-only background annotations are in data/needle_body/background_regions.json (187 visually confirmed rectangles across all 49 training photos).",
+    "supervision": "The released YOLO11n-pose uses one visible-needle object with two ordered visible-core landmarks per training photo. The separate experimental mask used the annotated hard negative lines and background rectangles; its weights are not used by the shipped reader.",
+    "use": "Estimate the measuring needle on the selected dial. Scale calibration and engineering units use separate evidence."
+  },
+  "lcd_transfer": {
+    "model": "models/lcd_transfer.pt",
+    "recipe": "runs/transfer_20261212/lcd_train.py",
+    "log": "runs/transfer_20261212/training.json",
+    "sources": [
+      "Procedurally drawn seven-segment rows, perspective, angle, ghost segments, blur and intensity augmentation"
+    ],
+    "split": "24000 synthetic training rows (seed 2667), 800 validation rows (seed 831421). No real photo input to this training job.",
+    "supervision": "RowCTC from scratch, AdamW, OneCycle, 2150 batches of 64, best validation checkpoint. Real-photo development cases used for postprocessing.",
+    "use": "Secondary optical check requiring a detected glass, a reading row, and geometric agreement on punctuation."
+  },
+  "field_optics": {
+    "recipes": "runs/field_20261212/",
+    "attribution": "config/field_credits.json",
+    "training_labels": "data/field_20261212/real_landmarks.json",
+    "split": "88 training photos and 16 validation photos. Validation is by original image, not by crop. Generator output counts are not independent photographs.",
+    "lineage": {
+      "illuminated_print2": [
+        "light_train.py",
+        "light_aug.py",
+        "light_training2.json"
+      ],
+      "joint_dial": [
+        "dial_art.py",
+        "dial_train.py",
+        "real_patch.py",
+        "refine_ticks.py"
+      ],
+      "dial_varied": [
+        "dial_art.py",
+        "dial_train.py"
+      ],
+      "number": [
+        "number_art.py",
+        "number_train.py"
+      ],
+      "unit_net": [
+        "unit_train.py"
+      ],
+      "spelling": [
+        "unit_cards.py",
+        "check_train.py"
+      ],
+      "spelling_extended and unit_net_extended": [
+        "industrial_symbol.py",
+        "extra_train.py"
+      ],
+      "glass": [
+        "readglass_data.py",
+        "readglass_train.py"
+      ],
+      "glass_symbols": [
+        "glass_symbol_train.py"
+      ],
+      "selector": [
+        "knob_data.py",
+        "knob_train.py"
+      ],
+      "legend": [
+        "legend_train.py"
+      ],
+      "lead": [
+        "lead_art.py",
+        "lead_train.py"
+      ],
+      "range_print": [
+        "range_train.py"
+      ]
+    },
+    "use": "Printed major labels, local tick geometry, SI prefix verification, LCD punctuation, terminal contacts and observed switch range. Additional whole-photo review sets are not used as neural training examples."
+  },
+  "training_software": {
+    "name": "ultralytics",
+    "version": "8.3.200",
+    "license": "AGPL-3.0; review distribution obligations before product release"
+  },
+  "ocr": {
+    "source": "https://github.com/JaidedAI/EasyOCR",
+    "version": "1.7.2",
+    "weights": [
+      "craft_mlt_25k.pth",
+      "english_g2.pth"
+    ],
+    "md5_verified": true,
+    "training": "official pretrained, not fine-tuned in this project",
+    "license": "Apache-2.0 repository; preserve upstream model attribution"
+  },
+  "active_electrodes": {
+    "model": "models/active_electrodes.torchscript",
+    "sha256": "0d3c73ac120122932142533087c46206e17ca867029fefe89ee7ae65c15ede36",
+    "bytes": 3275107,
+    "loaders": [
+      "meter_robot/electrode_strip.py",
+      "meter_robot/optical_review.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/optics_fit35.py",
+    "scope": "CTC transcription with auxiliary polarity/length and stroke segmentation. The loss for faint punctuation is separate from the dominant blank background.",
+    "manifest": "runs/active_20261213/optic_fit35.json"
+  },
+  "annunciator_word": {
+    "model": "models/annunciator_word.torchscript",
+    "sha256": "1abcbb4d922baec1b0781b714a99bd2e4a8021acb303c47701dd41e7dd818c0e",
+    "bytes": 2179525,
+    "loaders": [
+      "meter_robot/display_annunciators.py",
+      "meter_robot/optical_review.py",
+      "meter_robot/scene_validation.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/annun_fit37.py",
+    "scope": "Small low-contrast word classifier. Select checkpoints on the validation fonts only.",
+    "manifest": "runs/active_20261213/annun_fit37.json"
+  },
+  "arc_label": {
+    "model": "models/arc_label.torchscript",
+    "sha256": "7ea218fd1277fb8bdcc88ef8d29b613f777c7c84431fba6c15a99457d9cfaad7",
+    "bytes": 2706441,
+    "loaders": [
+      "meter_robot/arc_text.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/etch31.py",
+    "additional_recipes": [
+      "runs/active_20261213/etch_fit31.py",
+      "runs/active_20261213/interim33.py",
+      "runs/active_20261213/plate_t33.py"
+    ],
+    "scope": "Read each end of a signed arc from an independent local image. ",
+    "manifest": "runs/active_20261213/etch_fit31.json",
+    "additional_manifests": [
+      "runs/active_20261213/sweep33.json",
+      "runs/active_20261213/tang_extra33.json"
+    ]
+  },
+  "balance_face": {
+    "model": "models/balance_face.torchscript",
+    "sha256": "516653f376b2aaf9845b781919d6c3c271d76753f73c34b2c80466f2101df9f2",
+    "bytes": 2285025,
+    "loaders": [
+      "meter_robot/balance_landmarks.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/balance_fit31.py",
+    "additional_recipes": [
+      "runs/active_20261213/balance_loc31.py"
+    ],
+    "scope": "Joint heatmap and case quality learning on synthetic centre-zero faces only.",
+    "manifest": "runs/active_20261213/balance_fit31.json"
+  },
+  "bench_face": {
+    "model": "models/bench_face.torchscript",
+    "sha256": "597dee15778cbda2fdcddc47ff3617c17785e862ea72aca66a74cd313d8f79b4",
+    "bytes": 12124367,
+    "loaders": [
+      "meter_robot/mini_dial.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/desktop_train.py",
+    "scope": "Train a small-scale parser with local prints blurred in the sensor plane. ",
+    "data_source": "synthetic_or_script_generated"
+  },
+  "broad_numerals": {
+    "model": "models/broad_numerals.torchscript",
+    "sha256": "bee2d093f792f0579ca0c148f90b27bf416a6e533cee605db82b5d40401c040f",
+    "bytes": 2152773,
+    "loaders": [
+      "meter_robot/broad_probe.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/broad_fit28.py",
+    "scope": "One-line scale legend optical head. The two datasets for selection and final scoring have separate font families and independently seeded artwork.",
+    "manifest": "runs/active_20261213/broad_numerals.json"
+  },
+  "complete_glass": {
+    "model": "models/complete_glass.torchscript",
+    "sha256": "cb4075c19668240504e950c96261d081eca216fe05b8ed3ec61cbdce31d58a47",
+    "bytes": 3306571,
+    "loaders": [
+      "meter_robot/complete_glass.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/pane_train.py",
+    "scope": "Train a full-glass sequence verifier with spatial supervision at each digit, minus and decimal.",
+    "manifest": "runs/active_20261213/complete_glass_train.json"
+  },
+  "complete_role": {
+    "model": "models/complete_role.torchscript",
+    "sha256": "9a09fd52b5bbef996bcd9d883eb00f4a019e5cf3836a8482ae0b8f7428627952",
+    "bytes": 1314237,
+    "loaders": [
+      "meter_robot/role_context.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/role_fit28.py",
+    "additional_recipes": [
+      "runs/active_20261213/whole_legend28.py"
+    ],
+    "scope": "Train a compact controller legend verifier without loading the real-photo archive.",
+    "manifest": "runs/active_20261213/complete_role.json"
+  },
+  "control_legend": {
+    "model": "models/control_legend.torchscript",
+    "sha256": "a9f9007e9b026004a43e7af72202f19b48a4ba1872b6bd09f1ad01c3e8df2451",
+    "bytes": 1322749,
+    "loaders": [
+      "meter_robot/control_readout.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/control_readout28.py",
+    "additional_recipes": [
+      "runs/active_20261213/legend_fit28.py"
+    ],
+    "scope": "Read process-variable and setpoint labels from the image; a red/green pair is not a label.",
+    "manifest": "runs/active_20261213/control_legend.json"
+  },
+  "controller_side": {
+    "model": "models/controller_side.torchscript",
+    "sha256": "aa69d15f95170ca67f88a3cfc564701c091401f2f647353fe92a5b9cfb66161a",
+    "bytes": 1315773,
+    "loaders": [
+      "meter_robot/side_proof.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/side_proof28.py",
+    "additional_recipes": [
+      "runs/active_20261213/temp_fit28.py"
+    ],
+    "scope": "A second shape verifier on tight, asymmetric legends and nearby clutter.",
+    "manifest": "runs/active_20261213/controller_side.json"
+  },
+  "covered_unit": {
+    "model": "models/covered_unit.torchscript",
+    "sha256": "35b0895eb786b1bbdaa7662c6c77ed6e0acb51fa60005396c5a7d33a794f29da",
+    "bytes": 1751387,
+    "loaders": [
+      "meter_robot/covered_unit.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/hub_train.py",
+    "scope": "Counterweight unit recognition. Preserve numeric and background negatives.",
+    "manifest": "runs/active_20261213/hub_training.json"
+  },
+  "curved_units": {
+    "model": "models/curved_units.torchscript",
+    "sha256": "871caafcc404899ee911d13b4b3f64a542ee6380ec5d2fbe5b6f3a25c94b1105",
+    "bytes": 2159373,
+    "loaders": [
+      "meter_robot/curved_words.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/legend_fit32.py",
+    "additional_recipes": [
+      "runs/active_20261213/warped32.py"
+    ],
+    "scope": "Optical verifier for entire unit names on analogue instruments.",
+    "manifest": "runs/active_20261213/legend_fit32.json"
+  },
+  "decimal_photo": {
+    "model": "models/decimal_photo.torchscript",
+    "sha256": "02becc15a4e6bb1b8aab8b9512ede2fae78489922a17235f48d346ba45d34f8a",
+    "bytes": 4334591,
+    "loaders": [
+      "meter_robot/emitted_suffix.py",
+      "meter_robot/lit_segments.py",
+      "meter_robot/optical_review.py",
+      "meter_robot/photo_digits.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/tune49.py",
+    "scope": "Mix real, individually verified rows with synthetic glyph sequences. A question mark in the real label is ignored for the unit loss, not treated",
+    "manifest": "runs/active_20261213/ribbon49.json",
+    "additional_manifests": [
+      "runs/active_20261213/tune49.json"
+    ]
+  },
+  "decimal_readout": {
+    "model": "models/decimal_readout.torchscript",
+    "sha256": "1beccc73c85265a577c1af6da802bf5ed7fedf76c54bf5f9161ae87513c6a7ad",
+    "bytes": 4334567,
+    "loaders": [
+      "meter_robot/decimal_readout.py",
+      "meter_robot/optical_review.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/ribbon_fit43.py",
+    "scope": "Auxiliary OCR of signed decimal numbers and any *adjacent* engineering word. Optimize CTC, number of symbols, auxiliary signs, row presence and unit.",
+    "manifest": "runs/active_20261213/ribbon_fit43.json"
+  },
+  "dense_range": {
+    "model": "models/dense_range.torchscript",
+    "sha256": "059616dd052752d339083735a771f55270f7823d87d86972e4e27023a0102261",
+    "bytes": 8356369,
+    "loaders": [
+      "meter_robot/dense_selector.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/close_train.py",
+    "scope": "Supplementary selector for split or partly occluded legends. Only uses procedural images.",
+    "manifest": "runs/active_20261213/dense_range.json"
+  },
+  "dial_legend": {
+    "model": "models/dial_legend.torchscript",
+    "sha256": "6f4c6af827e0f0f800a04345326d6dad4c70f8bb922dbf25a0f54d21a8df2cf3",
+    "bytes": 6085843,
+    "loaders": [
+      "meter_robot/graduations.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/legend_fit39.py",
+    "scope": "A second reader for projected labels, with a complete negative and decimal alphabet.",
+    "manifest": "runs/active_20261213/legend_fit39.json"
+  },
+  "dial_points": {
+    "model": "models/dial_points.torchscript",
+    "sha256": "2ab8378786eb438195a9a64678a6d3689ec2ae0a2798c31effacb78dcd37e9a8",
+    "bytes": 2818211,
+    "loaders": [
+      "meter_robot/round_face.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/radial_fit36.py",
+    "scope": "Train a perspective pressure scale estimator on rendered geometry. Use validation only for checkpoint selection. Separate fixed test after selection.",
+    "manifest": "runs/active_20261213/radial_fit36.json"
+  },
+  "dial_varied": {
+    "model": "models/dial_varied.torchscript",
+    "sha256": "393574370317b0c2235202557473c61b1d69bc701b574a2a765374fd6eab660f",
+    "bytes": 12124345,
+    "loaders": [
+      "meter_robot/band_scale.py",
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/provenance.py",
+    "additional_recipes": [
+      "runs/active_20261213/small20.py"
+    ],
+    "scope": "Write the field extension's design record, credits and split evidence. Does not change input labels.",
+    "manifest": "config/electrical_credits.json",
+    "additional_manifests": [
+      "config/field_credits.json",
+      "config/training_sources.json",
+      "runs/field_20261212/all_whole.json",
+      "runs/field_20261212/separation.json"
+    ]
+  },
+  "edge_glyphs": {
+    "model": "models/edge_glyphs.torchscript",
+    "sha256": "013b0f93799e65519192641f62c5a3e1cf3a11b1c960f204b178dd0ade6eb4cc",
+    "bytes": 337405,
+    "loaders": [
+      "meter_robot/edge_glyphs.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/end_fit31.py",
+    "additional_recipes": [
+      "runs/active_20261213/end_lens31.py"
+    ],
+    "scope": "Recognize isolated active electrodes in the presence of shadows, icons and inactive marks.",
+    "manifest": "runs/active_20261213/edge_fit31.json"
+  },
+  "electrical_features": {
+    "model": "models/electrical_features.torchscript",
+    "sha256": "cdfab16e56d0aab605c3add5a394f4263101e654b592c6a59a0cad26d24cee81",
+    "bytes": 2661031,
+    "loaders": [
+      "meter_robot/offline.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "scripts/train_registered_shaft.py",
+    "scope": "Train a column scorer on registered photographed scales using training data only.",
+    "manifest": "data/rpm10k/train.json"
+  },
+  "endcap": {
+    "model": "models/endcap.torchscript",
+    "sha256": "0507261c8206d6694cf54fdf67b8fa7ea560f693b746ff51c0eaa0923d4935dc",
+    "bytes": 1439177,
+    "loaders": [
+      "meter_robot/endcap.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/endcap_train.py",
+    "scope": "Learn active SI suffixes, with their base-letter location supervised separately.",
+    "manifest": "runs/active_20261213/endcap.json"
+  },
+  "face_word": {
+    "model": "models/face_word.torchscript",
+    "sha256": "306b66fe1289d3f0eb8ac40a5cd698d48f6e67b5bcfb17d95194c0481efd55ec",
+    "bytes": 1760517,
+    "loaders": [
+      "meter_robot/covered_unit.py",
+      "meter_robot/face_units.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/face_train.py",
+    "scope": "Small print classification with physical units and lookalike words on round dials.",
+    "manifest": "runs/active_20261213/face_training.json"
+  },
+  "glass": {
+    "model": "models/glass.torchscript",
+    "sha256": "04da4b115a75fff02a210f65002e06806d36954b1bd018aef6210168e6154523",
+    "bytes": 5500487,
+    "loaders": [
+      "meter_robot/complete_glass.py",
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/active_20261213/pane_train.py",
+    "additional_recipes": [
+      "runs/field_20261212/readglass_train.py"
+    ],
+    "scope": "Train a full-glass sequence verifier with spatial supervision at each digit, minus and decimal.",
+    "manifest": "runs/active_20261213/complete_glass_train.json",
+    "additional_manifests": [
+      "runs/field_20261212/train_glass.json"
+    ]
+  },
+  "glass_landmarks": {
+    "model": "models/glass_landmarks.torchscript",
+    "sha256": "3f63847a389e4b6f3e428a73f77c6f1aad33d07cdd1e1c98e84c6d3a462688d1",
+    "bytes": 736325,
+    "loaders": [
+      "meter_robot/electrode_map.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/mark_fit29.py",
+    "scope": "Learn digit, sign and decimal centres from their continuous screen coordinates. Only procedural images in this run. Its own rows include more adversarial electrical annunciators.",
+    "manifest": "runs/active_20261213/mark_fit29.json"
+  },
+  "glass_symbols": {
+    "model": "models/glass_symbols.torchscript",
+    "sha256": "a65f9cdd624cd17cdcf7fd5e6f365a576eb10329ad0ac85c10e0b8191892e04b",
+    "bytes": 2860181,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/glass_symbol_train.py",
+    "scope": "Glyph-specific control for AC/DC vs minus and compact, split or stacked prefixes.",
+    "manifest": "runs/field_20261212/train_glass_symbols.json"
+  },
+  "illuminated_print2": {
+    "model": "models/illuminated_print2.torchscript",
+    "sha256": "0d34a7cc08d342a54c62286c6df822b8cca23ebc04fc31ee53eb8a56b2dad646",
+    "bytes": 2738453,
+    "loaders": [
+      "meter_robot/illuminated_scale.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/field_20261212/light_aug.py",
+    "additional_recipes": [
+      "runs/field_20261212/light_spot.py",
+      "runs/field_20261212/test_mask.py"
+    ],
+    "scope": "Recognise backlit multiplier legends and numerals. Synthetic cards only.",
+    "manifest": "runs/field_20261212/light_training2.json"
+  },
+  "imprint_strip": {
+    "model": "models/imprint_strip.torchscript",
+    "sha256": "0f0b7a11edfbcf021513e4dc155ac403925ee92e772941e03cb120b19100f2f2",
+    "bytes": 3169681,
+    "loaders": [
+      "meter_robot/band_scale.py",
+      "meter_robot/mini_dial.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/inspect_strip21.py",
+    "additional_recipes": [
+      "runs/active_20261213/strip_train21.py"
+    ],
+    "scope": "Pure optical evidence on images with existing localization. Labels only used for scoring.",
+    "manifest": "runs/active_20261213/imprint_strip.json"
+  },
+  "index_glyph": {
+    "model": "models/index_glyph.torchscript",
+    "sha256": "055523a69ee96f883edb36c1d1d90c4c11615d81a99bcf72897c78a36066d790",
+    "bytes": 1114825,
+    "loaders": [
+      "meter_robot/rotary_index.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/switch_glyphnet23.py",
+    "scope": "Optical mode labels, native resolution. Independent crops without dial angle.",
+    "manifest": "runs/active_20261213/index_glyph.json"
+  },
+  "index_pair": {
+    "model": "models/index_pair.torchscript",
+    "sha256": "8d2ef0cb948adf9824d7500caf90472d8364592742057d15d62370b7a22765bf",
+    "bytes": 1375561,
+    "loaders": [
+      "meter_robot/rotary_index.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/switch_pair22.py",
+    "scope": "Compare both ends, including symmetric and absent index negatives. Inputs are aligned relative to the two handle ends, never a fixed orientation.",
+    "manifest": "runs/active_20261213/index_pair.json"
+  },
+  "index_zero": {
+    "model": "models/index_zero.torchscript",
+    "sha256": "fcaa61a04a4516687efc998f6da55f00b1c10a841db634582e9832491b6a1432",
+    "bytes": 6504531,
+    "loaders": [
+      "meter_robot/balance_axis.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/balance_fit55.py",
+    "scope": "Estimate the physical centre mark separately from the actual shaft and zero text. Source weights are synthetic pair supervision. All examples are procedural.",
+    "manifest": "runs/active_20261213/balance_fit55.json"
+  },
+  "input_ports": {
+    "model": "models/input_ports.torchscript",
+    "sha256": "63d036265b5cb4c205a5743a1b24d2497cc906304e52d090959617d86406ca7b",
+    "bytes": 5638697,
+    "loaders": [
+      "meter_robot/input_ports.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/socket_train24.py",
+    "scope": "Point pair regression: socket centre and label centre; auxiliary supervision on both.",
+    "manifest": "runs/active_20261213/input_ports.json"
+  },
+  "inscription": {
+    "model": "models/inscription.torchscript",
+    "sha256": "44efca3d7df531cb299c378396241ac58979916229a13455dd12a515b9404811",
+    "bytes": 1766811,
+    "loaders": [
+      "meter_robot/inscriptions.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/inscribe_train.py",
+    "scope": "Whole-unit verifier; validation by unseen fonts, separate small/obstructed words.",
+    "manifest": "runs/active_20261213/inscription_training.json"
+  },
+  "joint_dial": {
+    "model": "models/joint_dial.torchscript",
+    "sha256": "7ca2db9a8e7aea9d72d989d55262a0af4f361521c148f0d9be2ecc8b42d77c46",
+    "bytes": 12160837,
+    "loaders": [
+      "meter_robot/band_scale.py",
+      "meter_robot/field_review.py",
+      "meter_robot/side_terminals.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/refine_ticks.py",
+    "scope": "Calibrate only the printed-numeral-to-tick displacement. Freeze the reader and shaft heads.",
+    "manifest": "runs/field_20261212/tick_adjustment.json"
+  },
+  "lead": {
+    "model": "models/lead.torchscript",
+    "sha256": "04f233cb2f1d977bfeb2056d18096d3157051b5437a25c12003c10af92babe6b",
+    "bytes": 5657811,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/lead_train.py",
+    "scope": "Locate individual sockets, wires and their printed ranges, independently of needle readings.",
+    "manifest": "runs/field_20261212/lead.json"
+  },
+  "leading_dot": {
+    "model": "models/leading_dot.torchscript",
+    "sha256": "e3a7199e9e82d985cafd395cc656353acf4dd2f4518b140de822b66f5bed4e00",
+    "bytes": 330045,
+    "loaders": [
+      "meter_robot/fractional_face.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/fraction_train.py",
+    "manifest": "runs/active_20261213/fraction_training.json"
+  },
+  "leading_polarity": {
+    "model": "models/leading_polarity.torchscript",
+    "sha256": "3c884694be92773d85fcf9a4ae867ceb4e64c32fc3fac61f74dde7baae2fc25a",
+    "bytes": 295357,
+    "loaders": [
+      "meter_robot/sign_window.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/sign_window29.py",
+    "scope": "Check polarity on the left of the first *visible* numeral, including a slim leading 1.",
+    "data_source": "synthetic_or_script_generated"
+  },
+  "legend_border": {
+    "model": "models/legend_border.torchscript",
+    "sha256": "cce6bca04949d1f7bda77762a05e8c03a5e22950d280da41f282e20b0194ab9c",
+    "bytes": 2661701,
+    "loaders": [
+      "meter_robot/margin_legend.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/rim_train25.py",
+    "additional_recipes": [
+      "runs/active_20261213/rim_train26.py"
+    ],
+    "manifest": "runs/active_20261213/legend_border.json"
+  },
+  "legend_context": {
+    "model": "models/legend_context.torchscript",
+    "sha256": "85c07c26ffecd41642347e1e9ebb4f6dc0ee8d09f39e2fef99d8e8ddaa02b541",
+    "bytes": 1160237,
+    "loaders": [
+      "meter_robot/rotary_index.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/flank_train24.py",
+    "scope": "Context classifier for compound dial mode captions, with off-center supervision.",
+    "manifest": "runs/active_20261213/legend_context.json"
+  },
+  "lit_text": {
+    "model": "models/lit_text.torchscript",
+    "sha256": "e2b6f245989a56b1c9696dd5db2d2bb95411e76112510f561b5c9af005816bb6",
+    "bytes": 1257869,
+    "loaders": [
+      "meter_robot/hot_strokes.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/lit_adjudicate28.py",
+    "additional_recipes": [
+      "runs/active_20261213/modules29.py"
+    ],
+    "scope": "Resolve a disputed optical row with heterogeneous evidence, without consulting the nominal range or reference.",
+    "manifest": "config/electrical_credits.json",
+    "additional_manifests": [
+      "config/field_credits.json",
+      "config/training_sources.json"
+    ]
+  },
+  "microprint": {
+    "model": "models/microprint.torchscript",
+    "sha256": "45f9b76acb61da4bf94c52b5881c2ba781f6acbf185debad68f601f8f3619211",
+    "bytes": 1345349,
+    "loaders": [
+      "meter_robot/microprint.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/ink_train.py",
+    "scope": "Training and font-disjoint validation of compact scale-character OCR.",
+    "manifest": "runs/active_20261213/micro_training.json"
+  },
+  "midpoint": {
+    "model": "models/midpoint.torchscript",
+    "sha256": "0aac667ac553f2689aee77f93188f08298b7d9ade1d2b18af4985a7524b064cd",
+    "bytes": 330045,
+    "loaders": [
+      "meter_robot/fractional_face.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/midpoint_check.py",
+    "additional_recipes": [
+      "runs/active_20261213/midpoint_train.py"
+    ],
+    "manifest": "runs/active_20261213/midpt_history.json"
+  },
+  "mode_word": {
+    "model": "models/mode_word.torchscript",
+    "sha256": "045875169e80149b2cbf5633524b284b60ceee1bbf9364c5f48209b80280d25d",
+    "bytes": 1774405,
+    "loaders": [
+      "meter_robot/mode_legend.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/mode_train.py",
+    "additional_recipes": [
+      "runs/active_20261213/plate_t33.py"
+    ],
+    "scope": "Digital screen caption verification and mode/label negatives.",
+    "manifest": "runs/active_20261213/mode_training.json",
+    "additional_manifests": [
+      "runs/active_20261213/sweep33.json"
+    ]
+  },
+  "needle_end": {
+    "model": "models/needle_end.torchscript",
+    "sha256": "88e4d9aca83bf3d7caa74b5d666fceaa7b12dacfd78c952790d081cddba18992",
+    "bytes": 958849,
+    "loaders": [
+      "meter_robot/needle_end.py",
+      "meter_robot/oblique_pressure.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/pressure_train.py",
+    "scope": "Train a secondary parser for oblique and shadowed round gauges. ",
+    "data_source": "synthetic_or_script_generated"
+  },
+  "number": {
+    "model": "models/number.torchscript",
+    "sha256": "fde69e7b395456d910efa4e77855524126c12af2d12589e6be5691f9a27b13e3",
+    "bytes": 4162909,
+    "loaders": [
+      "meter_robot/field_review.py",
+      "meter_robot/illuminated_scale.py",
+      "meter_robot/print_check.py",
+      "meter_robot/side_terminals.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/active_20261213/jackprobe.py",
+    "additional_recipes": [
+      "runs/field_20261212/light_spot.py",
+      "runs/field_20261212/number_train.py",
+      "runs/field_20261212/test_mask.py"
+    ],
+    "manifest": "runs/field_20261212/number.json"
+  },
+  "oblique_pressure": {
+    "model": "models/oblique_pressure.torchscript",
+    "sha256": "9c4f6c601ac02b710150145d82f01052ad7291fd5ba41092de79e2a3fde8777d",
+    "bytes": 12124367,
+    "loaders": [
+      "meter_robot/covered_unit.py",
+      "meter_robot/oblique_pressure.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/shape_probe.py",
+    "data_source": "synthetic_or_script_generated"
+  },
+  "obscured_label": {
+    "model": "models/obscured_label.torchscript",
+    "sha256": "36568af4c9353a72c2bf18c5a44910a6b53c5ddedc92d8cb52d46a12f0f5774d",
+    "bytes": 2662865,
+    "loaders": [
+      "meter_robot/obscured_label.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/numeral_train26.py",
+    "scope": "Single-word decoder with width hints, visibility and length. Never sees other labels or the needle angle.",
+    "manifest": "runs/active_20261213/obscured_label.json"
+  },
+  "outer_strokes": {
+    "model": "models/outer_strokes.torchscript",
+    "sha256": "7e0b03997bc8ad9cfed1ba464d2d8d92a11704c241d3fae62baec7cdba3d642d",
+    "bytes": 1257485,
+    "loaders": [
+      "meter_robot/wide_light.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/wide_train28.py",
+    "additional_recipes": [
+      "runs/active_20261213/wide_train_art28.py"
+    ],
+    "scope": "Train the boundary validator from warm-start sequence weights. No real images in the trainer.",
+    "manifest": "runs/active_20261213/wide_eval28.json"
+  },
+  "paired_letters": {
+    "model": "models/paired_letters.torchscript",
+    "sha256": "9cff4e248018137f5d5fbaff41ee50cf1b1d7056cdd5c1e73c64d9f65cdf49a6",
+    "bytes": 1315005,
+    "loaders": [
+      "meter_robot/verify_caption.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/paired_fit28.py",
+    "additional_recipes": [
+      "runs/active_20261213/verify_caption28.py"
+    ],
+    "scope": "Train a compact small encircled/adjacent unit verifier without loading the real-photo archive.",
+    "manifest": "runs/active_20261213/paired_letters.json"
+  },
+  "panel_legend": {
+    "model": "models/panel_legend.torchscript",
+    "sha256": "a22465b14e0b890c8be4fddc0654b7412d6f9c2fc9904dad000d6c840c6599eb",
+    "bytes": 1419461,
+    "loaders": [
+      "meter_robot/panel_lettering.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/legend_train.py",
+    "scope": "Training and font-disjoint validation of compact scale-character OCR.",
+    "manifest": "runs/active_20261213/legend_training.json"
+  },
+  "panel_reader": {
+    "model": "models/panel_reader.torchscript",
+    "sha256": "fae7f45b25e7b0459703cc36e4ae966704296f3e72ac95b41d1a8f1fd13fd667",
+    "bytes": 12124431,
+    "loaders": [
+      "meter_robot/mini_dial.py",
+      "meter_robot/panel_scale.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/panel_train.py",
+    "scope": "Train a secondary parser for small electromechanical meters. ",
+    "data_source": "synthetic_or_script_generated"
+  },
+  "plate_imprint": {
+    "model": "models/plate_imprint.torchscript",
+    "sha256": "c0876cfd49f2eb1751bade2213f452f554f6c0f6051d392e4bb7276003416761",
+    "bytes": 7156195,
+    "loaders": [
+      "meter_robot/imprint.py",
+      "meter_robot/optical_review.py",
+      "meter_robot/scene_validation.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/imprint_fit44.py",
+    "scope": "Classify a local scale word and decode all visible characters in its range. Use only independent generated fonts for dev/test. Signed positions zero-pad.",
+    "manifest": "runs/active_20261213/imprint_fit44.json"
+  },
+  "port_caption": {
+    "model": "models/port_caption.torchscript",
+    "sha256": "4bfce38881501eefa8033500d93791e9132f4686b196fb66aa219cec6748f26b",
+    "bytes": 1163437,
+    "loaders": [
+      "meter_robot/input_ports.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/port_word_fit24.py",
+    "scope": "Context classifier for compound dial mode captions, with off-center supervision.",
+    "manifest": "runs/active_20261213/port_caption.json"
+  },
+  "punctuator": {
+    "model": "models/punctuator.torchscript",
+    "sha256": "2df811311f9ef3164152fba1199952d273e770d06dd4282a6ce1739d5414c371",
+    "bytes": 1216869,
+    "loaders": [
+      "meter_robot/decimal_check.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/punct_train.py",
+    "scope": "Specialist for punctuation. Fit pairs of renders that only differ by a minus/point. The non-paired replay includes inactive displays, adjacent legends and clipped rows.",
+    "manifest": "runs/active_20261213/punctuator.json"
+  },
+  "rail_face": {
+    "model": "models/rail_face.torchscript",
+    "sha256": "3dc72988d4130f12db40b43aa8fe0eea5894cc05c5057faa2812951704124fa1",
+    "bytes": 2285025,
+    "loaders": [
+      "meter_robot/isolated_arc.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/beam32.py",
+    "additional_recipes": [
+      "runs/active_20261213/pin32.py",
+      "runs/active_20261213/probe_rail32.py",
+      "runs/active_20261213/rail_fit32.py",
+      "runs/active_20261213/relief_look32.py",
+      "runs/active_20261213/trywords32.py"
+    ],
+    "manifest": "runs/active_20261213/checkproposals32.json",
+    "additional_manifests": [
+      "runs/active_20261213/fleet_probe32.json",
+      "runs/active_20261213/rail_fit32.json",
+      "runs/active_20261213/relief_1.json"
+    ]
+  },
+  "range_caption": {
+    "model": "models/range_caption.torchscript",
+    "sha256": "a82bfd65f9fa4a1ba17dc65a8b9aa5a17cca6257b2c84867278c7e9447e656c9",
+    "bytes": 2922129,
+    "loaders": [
+      "meter_robot/range_caption.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/range_train19.py",
+    "manifest": "runs/active_20261213/range19_training.json"
+  },
+  "range_print": {
+    "model": "models/range_print.torchscript",
+    "sha256": "62e97b3c58482cccf86a836861df8e9a536741736090ad494d912d45d867f0d3",
+    "bytes": 3383765,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/range_train.py",
+    "scope": "Printed range recognition on binding post legend crops. Labels only specify the local inscription.",
+    "manifest": "runs/field_20261212/range_print.json"
+  },
+  "reflective_band": {
+    "model": "models/reflective_band.torchscript",
+    "sha256": "474350e436a7291fd7ce1d79cb6614125beec4c9b370457fbb9a2bd532cd0733",
+    "bytes": 1257485,
+    "loaders": [
+      "meter_robot/reflective_stack.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/glass_fit30.py",
+    "scope": "Train the boundary validator from warm-start sequence weights. No real images in the trainer.",
+    "manifest": "runs/active_20261213/glass_strip_eval30.json"
+  },
+  "relief_label": {
+    "model": "models/relief_label.torchscript",
+    "sha256": "d37deee4b826bb61f695ba00c6ac93e1d4a2da5f45fba796edace44f2d608d58",
+    "bytes": 2721737,
+    "loaders": [
+      "meter_robot/arc_symbols.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/relief_fit32.py",
+    "additional_recipes": [
+      "runs/active_20261213/relief_look32.py"
+    ],
+    "scope": "Classify every character, including a decimal and end padding. The local recognizer sees neither other labels nor the rest of the gauge.",
+    "manifest": "runs/active_20261213/checkproposals32.json",
+    "additional_manifests": [
+      "runs/active_20261213/relief_1.json",
+      "runs/active_20261213/relief_fit32.json"
+    ]
+  },
+  "row_caption": {
+    "model": "models/row_caption.torchscript",
+    "sha256": "d4dd1a6097afa6536f6b744b6582f080166cc8c794471563596a2a930482226a",
+    "bytes": 6657115,
+    "loaders": [
+      "meter_robot/optical_review.py",
+      "meter_robot/row_caption.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/halo_fit50.py",
+    "manifest": "runs/active_20261213/halo_fit50.json"
+  },
+  "row_suffix": {
+    "model": "models/row_suffix.torchscript",
+    "sha256": "3b962a95cb9c38735098cbde498eaa2257c3821db752ee2dcadaa00b251a3833",
+    "bytes": 2446357,
+    "loaders": [
+      "meter_robot/paired_screen.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/desk33.py",
+    "additional_recipes": [
+      "runs/active_20261213/glass_pair32.py",
+      "runs/active_20261213/line_fit32.py"
+    ],
+    "manifest": "runs/active_20261213/line_fit32.json"
+  },
+  "ruler_preview": {
+    "model": "models/ruler_preview.torchscript",
+    "sha256": "7d8ff9d15f5c4488946b1126892543940144625bca23c55e23ecc7b692c80bcb",
+    "bytes": 3264669,
+    "loaders": [
+      "meter_robot/ruler_preview.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/ruler31.py",
+    "additional_recipes": [
+      "runs/active_20261213/tape_fit31.py"
+    ],
+    "scope": "Fast numeral centres for an opt-in view of a descending liquid scale. ",
+    "manifest": "runs/active_20261213/tape_fit31.json",
+    "additional_manifests": [
+      "runs/active_20261213/tape_labels31.json"
+    ]
+  },
+  "scale_caption": {
+    "model": "models/scale_caption.torchscript",
+    "sha256": "031fca355a0bd37272604923c9d5c6d54618bacf83cdf6aaf698b685ae3b0737",
+    "bytes": 1377797,
+    "loaders": [
+      "meter_robot/panel_lettering.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/caption_train.py",
+    "scope": "Training and font-disjoint validation of compact scale-character OCR.",
+    "manifest": "runs/active_20261213/stop_training.json"
+  },
+  "scale_factor": {
+    "model": "models/scale_factor.torchscript",
+    "sha256": "4c324abc4d8906a943c80e17c7e57d84e6af95baa86d22a5a0f1718191a44d84",
+    "bytes": 1795201,
+    "loaders": [
+      "meter_robot/printed_multiplier.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/power_fit28.py",
+    "scope": "Dedicated compact factor and suffix recognizer. Single thread, bounded resident data.",
+    "manifest": "runs/active_20261213/scale_factor.json"
+  },
+  "scale_numeral": {
+    "model": "models/scale_numeral.torchscript",
+    "sha256": "5079105e6c160de7eb6ea3042ed03aaa72f0928265ca61b791212165c236a6dd",
+    "bytes": 569185,
+    "loaders": [
+      "meter_robot/auto_reader.py",
+      "meter_robot/optical_dial.py",
+      "meter_robot/sector_contrast.py",
+      "meter_robot/shaft_origin_check.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/arc_eval29.py",
+    "additional_recipes": [
+      "runs/active_20261213/boxed_eval28.py",
+      "runs/active_20261213/evidence_steps28.py",
+      "runs/active_20261213/inspect_lights28.py",
+      "runs/scale_joint_20261205/train_numeral.py"
+    ],
+    "manifest": "runs/scale_joint_20261205/numeral_training.json"
+  },
+  "screen_channels": {
+    "model": "models/screen_channels.torchscript",
+    "sha256": "c14901776bb7db538a8cec8092421791f08abb690e1501515c5163e7b7018701",
+    "bytes": 6542927,
+    "loaders": [
+      "meter_robot/optical_review.py",
+      "meter_robot/screen_channels.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/screen_fit42.py",
+    "scope": "Shared feature pyramid predicting a complete reading, its own unit and role, linked by a pair of displacement fields. Supervision uses generated coordinates.",
+    "manifest": "runs/active_20261213/screen_fit42.json"
+  },
+  "screen_context": {
+    "model": "models/screen_context.torchscript",
+    "sha256": "6739398957e0fb8c2f6c71a8eebd1f169af8356e761d18eda69ade842a39f0e2",
+    "bytes": 725133,
+    "loaders": [
+      "meter_robot/optical_review.py",
+      "meter_robot/screen_context.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/prepare56.py",
+    "scope": "Build an isolated candidate from the saved stage and verified baseline.",
+    "manifest": "runs/active_20261213/scene29_fingerprint.json"
+  },
+  "screen_mode_context": {
+    "model": "models/screen_mode_context.torchscript",
+    "sha256": "6d55696b82af790c1cfdb5cb8e8a92d7d3abb4e00bd71be9dcdb748ab6ef9437",
+    "bytes": 1318077,
+    "loaders": [
+      "meter_robot/screen_mode.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/mode_fit30.py",
+    "additional_recipes": [
+      "runs/active_20261213/screen_mode30.py"
+    ],
+    "scope": "Train a screen mode verification including unsupported accents and prefixes without loading the real-photo archive.",
+    "manifest": "runs/active_20261213/screen_mode_context.json"
+  },
+  "screen_reality": {
+    "model": "models/screen_reality.torchscript",
+    "sha256": "56cd0cd13ad6e4a18e5ec3e82330979a45a0852e6a3c0c9522bddfb7426257bc",
+    "bytes": 725133,
+    "loaders": [
+      "meter_robot/colour_rows.py",
+      "meter_robot/display_channels.py",
+      "meter_robot/optical_review.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/fit_context48.py",
+    "additional_recipes": [
+      "runs/active_20261213/prepare56.py"
+    ],
+    "scope": "Display-context verifier, separate by source from the manual validation split.",
+    "manifest": "runs/active_20261213/annotations48.json",
+    "additional_manifests": [
+      "runs/active_20261213/fit_context48.json",
+      "runs/active_20261213/scene29_fingerprint.json"
+    ]
+  },
+  "sector_axis": {
+    "model": "models/sector_axis.torchscript",
+    "sha256": "ce7fdd3601eada1c9b79c3d5e85b6f3f6b471bb7d1d6dc2c6a5f19fb02ab4948",
+    "bytes": 2811299,
+    "loaders": [
+      "meter_robot/moving_hand.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/sector_fit34.py",
+    "scope": "Learn a spatial distinction between a live hand and a coloured set mark. Predict only geometry and quality. Numerical reading uses the visible captions.",
+    "manifest": "runs/active_20261213/axis_fit34.json"
+  },
+  "selector": {
+    "model": "models/selector.torchscript",
+    "sha256": "e8554b7c0c081d3330fae1173a4b319d3d167f16a8e428d074122f2563dca9c0",
+    "bytes": 8356283,
+    "loaders": [
+      "meter_robot/field_review.py",
+      "meter_robot/scene_validation.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/provenance.py",
+    "additional_recipes": [
+      "runs/active_20261213/close_train.py"
+    ],
+    "scope": "Write the field extension's design record, credits and split evidence. Does not change input labels.",
+    "manifest": "config/electrical_credits.json",
+    "additional_manifests": [
+      "config/field_credits.json",
+      "config/training_sources.json",
+      "runs/active_20261213/dense_range.json",
+      "runs/field_20261212/all_whole.json",
+      "runs/field_20261212/separation.json"
+    ]
+  },
+  "selector_index": {
+    "model": "models/selector_index.torchscript",
+    "sha256": "968c00e7c3ed543d661bfb34d316305f4f997e4362dfd9c01b8e659242c475c6",
+    "bytes": 8359185,
+    "loaders": [
+      "meter_robot/rotary_index.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/index_fit21.py",
+    "scope": "Read knob axis, physical index, complete labels, prefix and range. ",
+    "manifest": "runs/active_20261213/selector_index.json"
+  },
+  "selector_split": {
+    "model": "models/selector_split.torchscript",
+    "sha256": "e754fe0c804f118811ff19400861b31a169fa09b8a17fadaaeb43109a7a5296e",
+    "bytes": 8356367,
+    "loaders": [
+      "meter_robot/stacked_selector.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/stacked_train.py",
+    "scope": "Supplementary selector for split or partly occluded legends. Only uses procedural images.",
+    "manifest": "runs/active_20261213/selector_split.json"
+  },
+  "selector_visibility": {
+    "model": "models/selector_visibility.torchscript",
+    "sha256": "a1a7af829c1ffd1160bb99e8b9039b035f6d052a248977b7d426fd70aee371cc",
+    "bytes": 421509,
+    "loaders": [
+      "meter_robot/selector_visibility.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/guard_vis28.py",
+    "additional_recipes": [
+      "runs/active_20261213/half_fit28.py"
+    ],
+    "scope": "Corroborate a visible mode selector. Keep the display's optical digits on conflicts.",
+    "manifest": "runs/active_20261213/selector_visibility.json"
+  },
+  "short_word": {
+    "model": "models/short_word.torchscript",
+    "sha256": "2d1723abb6ebe9e257c4562176716a226722ab63546acafac6770e551091ba1c",
+    "bytes": 1867461,
+    "loaders": [
+      "meter_robot/mini_dial.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/short_word_train.py",
+    "scope": "Additional fixed-size optical verification of blurred numbers, units and blanks.",
+    "manifest": "runs/active_20261213/short_word.json"
+  },
+  "spelling": {
+    "model": "models/spelling.torchscript",
+    "sha256": "14e4036e439caeea3cc0ba5cfe1e191789c95b4f5a8ea5cb5fa0fd300d7047f9",
+    "bytes": 2946901,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/check_train.py",
+    "scope": "Train a detached prefix verifier. A missed prefix cannot be recovered by numerical magnitude.",
+    "manifest": "runs/field_20261212/spell_log.json"
+  },
+  "spelling_extended": {
+    "model": "models/spelling_extended.torchscript",
+    "sha256": "78964dc1d05c96c3c21c9c1d0b70e998448ba29d56b83ae830a45235989777dd",
+    "bytes": 2946925,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/provenance.py",
+    "scope": "Write the field extension's design record, credits and split evidence. Does not change input labels.",
+    "manifest": "config/electrical_credits.json",
+    "additional_manifests": [
+      "config/field_credits.json",
+      "config/training_sources.json",
+      "runs/field_20261212/all_whole.json",
+      "runs/field_20261212/separation.json"
+    ]
+  },
+  "split_fraction": {
+    "model": "models/split_fraction.torchscript",
+    "sha256": "40b7cedd9b3166cd02d270159a538d6567a78f979b8501865dae3a6b799f0fe0",
+    "bytes": 4163721,
+    "loaders": [
+      "meter_robot/split_fraction.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/build_charge32.py",
+    "additional_recipes": [
+      "runs/active_20261213/fit_sub33.py",
+      "runs/active_20261213/thermo_fraction33.py",
+      "runs/active_20261213/thermoprobe33.py"
+    ],
+    "manifest": "runs/active_20261213/battery32a_loa7.json",
+    "additional_manifests": [
+      "runs/active_20261213/etched_fit33.json",
+      "runs/active_20261213/fit_sub33.json"
+    ]
+  },
+  "tangent_glyph": {
+    "model": "models/tangent_glyph.torchscript",
+    "sha256": "bc416bcfa034a15a82c207290661459df7f22fe8cba7df3b0c8191b3d352555d",
+    "bytes": 2723529,
+    "loaders": [
+      "meter_robot/tangent_symbols.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/build_charge32.py",
+    "additional_recipes": [
+      "runs/active_20261213/etched_fit33.py",
+      "runs/active_20261213/tangency33.py"
+    ],
+    "manifest": "runs/active_20261213/etch_local_34.json",
+    "additional_manifests": [
+      "runs/active_20261213/etched_fit33.json",
+      "runs/active_20261213/fit_sub33.json"
+    ]
+  },
+  "tick_pairs": {
+    "model": "models/tick_pairs.torchscript",
+    "sha256": "d11ab90dc9f1b5a6188b16e0935e779327dc48ac2b62d93e260997a88dd8442e",
+    "bytes": 5137725,
+    "loaders": [
+      "meter_robot/graduations.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/grad_fit38.py",
+    "scope": "Dense heatmap of printed numerals. Co-regress a vector from each number to its own graduation plus an oriented crop for independent high-resolution OCR.",
+    "manifest": "runs/active_20261213/grad_fit38.json"
+  },
+  "under_needle": {
+    "model": "models/under_needle.torchscript",
+    "sha256": "84339513cc92c53372a2d7a9a437751bf837e7d1faafa961a4af8a9baffd17f3",
+    "bytes": 2202241,
+    "loaders": [
+      "meter_robot/covered_print.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/shaft_letter_train.py",
+    "manifest": "runs/active_20261213/under_training.json"
+  },
+  "unit_badge": {
+    "model": "models/unit_badge.torchscript",
+    "sha256": "0f0f0b9ce301d6aec94d400bf17b9d3147edb6bc4ca4cc4df2beaebe1f31ec8e",
+    "bytes": 1315005,
+    "loaders": [
+      "meter_robot/unit_badges.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/badge_fit28.py",
+    "additional_recipes": [
+      "runs/active_20261213/badge_local28.py"
+    ],
+    "scope": "Train a compact small encircled/adjacent unit verifier without loading the real-photo archive.",
+    "manifest": "runs/active_20261213/unit_badge.json"
+  },
+  "unit_net": {
+    "model": "models/unit_net.torchscript",
+    "sha256": "c3e776c75886371b7322fdc3879c2acf196885085309e8835377fc22790c16cb",
+    "bytes": 2536619,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/unit_train.py",
+    "scope": "Train a local unit-word heatmap recognizer on procedural printed and LCD scenes.",
+    "manifest": "runs/field_20261212/unit_results.json"
+  },
+  "unit_net_extended": {
+    "model": "models/unit_net_extended.torchscript",
+    "sha256": "e1e1decbfa34aa288230cf88ef4369da4029d5d46575281e87348cebaf2778ad",
+    "bytes": 2445815,
+    "loaders": [
+      "meter_robot/field_review.py"
+    ],
+    "lineage": "field_optics",
+    "recipe": "runs/field_20261212/provenance.py",
+    "scope": "Write the field extension's design record, credits and split evidence. Does not change input labels.",
+    "manifest": "config/electrical_credits.json",
+    "additional_manifests": [
+      "config/field_credits.json",
+      "config/training_sources.json",
+      "runs/field_20261212/all_whole.json",
+      "runs/field_20261212/separation.json"
+    ]
+  },
+  "visible_shaft": {
+    "model": "models/visible_shaft.torchscript",
+    "sha256": "7cb5124a1d430678f284570ea02fbd18d8fab3f8a51a8b01dfb336191c905943",
+    "bytes": 5457173,
+    "loaders": [
+      "meter_robot/rod_field.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/shaft_fit53.py",
+    "scope": "Visible-rod supervision with tip, centre and scale contacts. Partially observed examples: distal endpoint + visible segment only. The",
+    "manifest": "runs/active_20261213/hands53.json",
+    "additional_manifests": [
+      "runs/active_20261213/shaft_fit53.json"
+    ]
+  },
+  "whole_legend": {
+    "model": "models/whole_legend.torchscript",
+    "sha256": "f476814569715c00578ecf2c64b1604a3f5eaa4407945cf956085c8c783acd3b",
+    "bytes": 2756673,
+    "loaders": [
+      "meter_robot/whole_legend.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/headline_train25.py",
+    "scope": "Full line recognizer. Distinguishes physical pressure, current, scale and limit lines.",
+    "manifest": "runs/active_20261213/whole_legend.json"
+  },
+  "whole_stamp": {
+    "model": "models/whole_stamp.torchscript",
+    "sha256": "987222e301eb6b11f34b414b3d879b07bacf5cef654d2ca8ab7d8f6b3d24e13a",
+    "bytes": 1315029,
+    "loaders": [
+      "meter_robot/verify_caption.py"
+    ],
+    "lineage": "active_20261213",
+    "recipe": "runs/active_20261213/stamp_fit28.py",
+    "additional_recipes": [
+      "runs/active_20261213/verify_caption28.py"
+    ],
+    "scope": "Train a compact small encircled/adjacent unit verifier without loading the real-photo archive.",
+    "manifest": "runs/active_20261213/whole_stamp.json"
+  },
+  "knife_switch_state": {
+    "model": "models/knife_switch_state.torchscript",
+    "sha256": "e27a3c51bb9e416975d7175edb47b06ce288d15224af5752707fd2df78cf94fa",
+    "bytes": 6489563,
+    "architecture": "MobileNetV3-Small binary classifier (open vs closed substation disconnector / knife switch)",
+    "loaders": [
+      "meter_robot/switch_state.py"
+    ],
+    "lineage": "task5_20261218",
+    "source": "https://huggingface.co/datasets/AndrzejDD/15-class-Substation-Equipment",
+    "split": "Strictly official source-photo-disjoint splits: train=165 crops from 90 photos, val=50 crops from 50 photos, blind test=50 crops from 50 photos (0 source overlap verified).",
+    "manifest": "data/task5_verified/knife_switch/manifest.json",
+    "scope": "High-voltage substation disconnector / knife switch open-vs-closed state classification with horizontal-flip TTA and low-confidence refusal."
+  },
+  "rolling_digit_drum": {
+    "model": "models/rolling_digit_drum.torchscript",
+    "sha256": "c5e9a1aedb67b3bc62932a68aeec61e9abb0274f5442e2c9bb1e35a9a72fc45e",
+    "bytes": 3494288,
+    "architecture": "Compact 11-class CNN (48x32 grayscale input: digits 0..9 + class 10 = half-rolled mid-transition wheel)",
+    "loaders": [
+      "meter_robot/rolling_counter.py"
+    ],
+    "lineage": "task5_20261218_v5",
+    "sources": [
+      "https://huggingface.co/datasets/S3CUR/badger-55-watermeter (official train split: 3403 slots; official val=455 and test=429 strictly held out)",
+      "https://huggingface.co/datasets/rsnogueira/Watermeter (2764 clean stationary wheels 0..6 from 395 strictly photo-disjoint training photos + right-edge vernier scale tick augmentation + 2800 vertically stitched real-texture mid-roll transitions; all 81 heldout eval photos excluded)",
+      "Procedural multi-font cylindrical rolling-drum synthesizer (100 TTF industrial font instances + vernier ticks)"
+    ],
+    "manifest": "data/task5_verified/rolling_digits/manifest.json",
+    "scope": "Mechanical rolling-digit / flip-drum counter wheel classification and mid-roll transition refusal."
+  },
+  "panel_switch_state": {
+    "model": "models/panel_switch_state.torchscript",
+    "sha256": "b040067c586ab013ec7185530547e2108641a716636216d7fa55176a86ad29eb",
+    "bytes": 6484291,
+    "architecture": "MobileNetV3-Small binary classifier (open vs closed DIN-rail circuit breaker / panel toggle switch)",
+    "loaders": [
+      "meter_robot/switch_state.py"
+    ],
+    "lineage": "task5_20261218",
+    "sources": [
+      "Wikimedia Commons Category:Circuit_breakers / DIN rail / manufacturer categories (ABB, Schneider, Hager, Legrand, Siemens, EKF, IEK, Chint, ABL, Aoclec, Merlin Gerin)",
+      "https://huggingface.co/datasets/sriom1/electrical-panels-dataset (audited MCB subset)",
+      "Procedural 1P-4P DIN-rail breaker synthesizer with adversarial red/green brand-logo and lever-color distractors"
+    ],
+    "split": "Strictly source-photo-disjoint (verified by path and SHA-256): production v1 MobileNetV3-Small trained on v1 train=42 + adversarial synthetic breakers; blind-verified across expanded heldout=36 (v1=20 + v2=16 unseen multi-brand breakers, 23/36 answered at 92.0% precision, 2 wrong, 11 refused; v2 letterbox, v3 ResNet18, and v4 MobileNetV3-Small on train=99 [raw 80.6%, ans 75.0%, prec 81.8%, 6 wrong] and v1+v4 ensemble [72.2%, prec 89.7%, 3 wrong] were rejected under the strict precision/size promotion gate).",
+    "manifest": "data/task5_verified/panel_switch/manifest.json",
+    "scope": "Logo-color-invariant front-facing panel circuit breaker and toggle open-vs-closed classification with horizontal-flip TTA and 0.65 low-confidence refusal."
+  },
+  "rolling_strip_locator": {
+    "model": "models/rolling_strip_locator.pt",
+    "sha256": "4d70228609a325daab66f89cbe71fb3764a2c469fb80723044881bf1dc51ba0a",
+    "bytes": 5437466,
+    "architecture": "YOLO11n single-class detector (counter_strip window inside uncropped full water-meter photos)",
+    "loaders": [
+      "meter_robot/rolling_counter.py"
+    ],
+    "lineage": "task5_20261219",
+    "source": "https://huggingface.co/datasets/rsnogueira/Watermeter (420 strictly photo-disjoint full water-meter photos: train=360, val=60)",
+    "split": "Strictly excludes all 50 v1 filenames in data/task5_raw/rsnogueira_water/ and all 36 v2 filenames recorded in data/task5_verified/rolling_digits/manifest.json (83 unique heldout filenames excluded prior to sampling).",
+    "metrics": "val mAP50=0.995, mAP50-95=0.862, P=0.983, R=1.000; full uncropped v1 eval (48 photos) yolo_miss=0/48, 8d=19/36 (52.8%), 5d=28/36 (77.8%), trans_ref=9/12 (75.0%) vs 0/8 (0.0%) prior Sobel baseline.",
+    "scope": "Triggered only when input image aspect ratio w/h < 2.0 (full meter photos); tight counter strips bypass YOLO completely and fall back to integral Sobel if weights are missing."
+  }
+}
